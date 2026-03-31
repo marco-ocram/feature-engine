@@ -64,35 +64,6 @@ feature validate
 
 ---
 
-## Key Design Invariants
-
-These properties are guaranteed **by construction**, not by convention:
-
-1. `update_window: "24hr"` is rejected — only `24h` is valid (schema enforcement)
-2. A `feature_id` that does not match `{feature_name}_{window}_v{version}` is rejected
-3. A v2 feature cannot be promoted to PROD while v1 is still STAGING
-4. A feature listing a non-existent dependency cannot be added
-5. Circular dependencies are caught at `feature add` time via Kahns algorithm
-6. A STAGING feature never writes to a production domain table (automatic routing)
-7. Rendered SQL queries are always in sync with the registry (CI enforces it)
-8. A `risk_score` can only weight features that are PROD is_risk_feature=true
-
----
-
-## Current Feature Inventory
-
-| Domain | Count | Executor Types |
-|---|---|---|
-| `bio` | ~35 | sql, pyspark |
-| `auth` | ~12 | sql, flink |
-| `sustxn` | ~10 | sql |
-| `work` | ~8 | sql, flink (source) |
-| `hardware` | ~6 | sql, flink (source) |
-| `document` | ~10 | sql |
-| `risk` | ~9 | sql, python |
-| **Total** | **~90** | |
-
----
 
 ## Tech Stack
 
